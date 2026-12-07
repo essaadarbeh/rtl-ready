@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run check
+
+  plugin:
+    name: Plugin manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node -e "for (const f of ['.claude-plugin/marketplace.json','plugins/rtl-ready/.claude-plugin/plugin.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))"
+      - name: Versions match
+        run: |
+          node -e "
+            const a = require('./package.json').version
+            const b = require('./plugins/rtl-ready/.claude-plugin/plugin.json').version
+            if (a !== b) { console.error('package.json ' + a + ' != plugin.json ' + b); process.exit(1) }
+          "

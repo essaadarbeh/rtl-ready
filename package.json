@@ -1,0 +1,68 @@
+{
+  "name": "rtl-ready",
+  "version": "0.1.0",
+  "description": "Make AI coding agents build right-to-left UI correctly: an agent skill with RTL rules for Arabic, Hebrew, Persian and Urdu, plus a browser audit that finds RTL bugs on a live page.",
+  "keywords": [
+    "rtl",
+    "right-to-left",
+    "arabic",
+    "hebrew",
+    "persian",
+    "urdu",
+    "bidi",
+    "i18n",
+    "logical-properties",
+    "tailwind",
+    "audit",
+    "accessibility",
+    "claude-code",
+    "agent-skill",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "author": "Essa Adarbeh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/essaadarbeh/rtl-ready.git"
+  },
+  "homepage": "https://github.com/essaadarbeh/rtl-ready#readme",
+  "bugs": "https://github.com/essaadarbeh/rtl-ready/issues",
+  "type": "module",
+  "bin": {
+    "rtl-ready": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "plugins"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "npm run build && vitest run",
+    "test:unit": "vitest run test/unit",
+    "typecheck": "tsc --noEmit",
+    "lint:package": "publint --strict",
+    "check": "npm run typecheck && npm test && npm run lint:package",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "publint": "^0.3.25",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

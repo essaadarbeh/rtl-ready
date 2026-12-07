@@ -1,0 +1,35 @@
+name: False positive
+description: The audit flags something that is actually correct.
+labels: [false positive]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      placeholder: physical-direction
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Page or minimal HTML
+      description: A public URL, or the smallest HTML that reproduces it.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What the audit printed
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's correct
+  - type: input
+    id: version
+    attributes:
+      label: rtl-ready version
+      placeholder: 0.1.0

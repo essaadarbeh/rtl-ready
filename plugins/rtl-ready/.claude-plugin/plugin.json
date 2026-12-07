@@ -1,0 +1,10 @@
+{
+  "name": "rtl-ready",
+  "version": "0.1.0",
+  "description": "Build right-to-left UI (Arabic, Hebrew, Persian, Urdu) correctly: RTL rules for the agent, plus a browser audit that finds RTL bugs on the running page.",
+  "author": { "name": "Essa Adarbeh", "url": "https://github.com/essaadarbeh" },
+  "homepage": "https://github.com/essaadarbeh/rtl-ready",
+  "repository": "https://github.com/essaadarbeh/rtl-ready",
+  "license": "MIT",
+  "keywords": ["rtl", "arabic", "hebrew", "persian", "urdu", "i18n", "bidi", "tailwind", "accessibility"]
+}

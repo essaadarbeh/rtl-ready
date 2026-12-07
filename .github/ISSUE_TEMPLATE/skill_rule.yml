@@ -1,0 +1,22 @@
+name: Skill rule
+description: A rule in the skill is wrong, or missing for a language or framework.
+labels: [skill]
+body:
+  - type: input
+    id: area
+    attributes:
+      label: Language or framework
+      placeholder: Persian, SvelteKit, …
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Sources
+      description: Style guides, platform docs or standards that back this up.

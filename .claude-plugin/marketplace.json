@@ -1,0 +1,14 @@
+{
+  "name": "rtl-ready",
+  "description": "RTL (right-to-left) tools for coding agents.",
+  "owner": { "name": "Essa Adarbeh", "url": "https://github.com/essaadarbeh" },
+  "plugins": [
+    {
+      "name": "rtl-ready",
+      "source": "./plugins/rtl-ready",
+      "description": "Build right-to-left UI (Arabic, Hebrew, Persian, Urdu) correctly: RTL rules for the agent, plus a browser audit that finds RTL bugs on the running page.",
+      "category": "development",
+      "tags": ["rtl", "arabic", "hebrew", "i18n", "frontend"]
+    }
+  ]
+}

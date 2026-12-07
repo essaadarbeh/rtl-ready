@@ -1,0 +1,16 @@
+name: Missed RTL bug
+description: A real RTL problem the audit doesn't catch.
+labels: [new check]
+body:
+  - type: textarea
+    id: bug
+    attributes:
+      label: The bug
+      description: What looks wrong in RTL, and what it should look like. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Page or minimal HTML
+      render: html

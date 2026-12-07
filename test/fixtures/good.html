@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Good RTL page</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; overflow-x: clip; }
+  .card { margin-inline-start: 24px; padding-inline-end: 40px; border-inline-start: 4px solid #333; border-start-start-radius: 12px; border-end-start-radius: 12px; }
+  .badge { position: absolute; inset-inline-start: 8px; top: 8px; }
+  .wrap { position: relative; }
+  .title { line-height: 1.4; text-align: start; }
+  [dir="rtl"] .chevron { transform: scaleX(-1); }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 class="title">مرحبا بكم في متجرنا</h1>
+    <div class="card">
+      <p>تواصل معنا على الرقم</p>
+      <a href="tel:+962791234567" dir="ltr">+962 79 123 4567</a>
+      <p>هذا نص عربي <strong>مهم</strong> جدا</p>
+      <bdi>iPhone 15</bdi>
+      <span class="badge">جديد</span>
+      <svg class="chevron lucide lucide-chevron-right" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+    </div>
+    <form><label>البريد</label><input type="email" name="email" dir="ltr"></form>
+    <pre>margin-left: 4px; +962 79</pre>
+  </main>
+</body>
+</html>

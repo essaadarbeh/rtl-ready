@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Bad RTL page</title>
+<style>
+  body { font-family: "Georgia", serif; margin: 0; }
+  .card { margin-left: 24px; padding-right: 40px; border-left: 4px solid #333; border-radius: 12px 0 0 12px; }
+  .badge { position: absolute; left: 8px; top: 8px; }
+  .wrap { position: relative; }
+  .title { letter-spacing: 0.1em; line-height: 1; text-align: left; }
+  .menu { position: absolute; top: 0; left: 100%; width: 300px; }
+  em { font-style: italic; }
+  .tight { line-height: 1; width: 160px; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 class="title">مرحبا بكم في متجرنا</h1>
+    <div class="card">
+      <p>تواصل معنا على الرقم</p>
+      <a id="phone" href="tel:+962791234567">+962 79 123 4567</a>
+      <p>هذا نص عربي <em>مهم</em> جدا</p>
+      <span id="model">iPhone 15</span>
+      <span class="badge">جديد</span>
+      <svg class="lucide lucide-chevron-right" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+    </div>
+    <form><label>البريد</label><input type="email" name="email"></form>
+    <nav class="menu">قائمة</nav>
+    <div data-rtl-ignore style="margin-left: 50px">تجاهل هذا العنصر</div>
+  </main>
+  <p class="tight">نص طويل بسطور متقاربة جدا يلتف على عدة أسطر في هذا العمود الضيق</p>
+  <p>منتجات عربية أصيلة بجودة عالية وأسعار مناسبة لكل العائلة في جميع أنحاء المملكة.</p>
+</body>
+</html>
