@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright-core'
 import { isGenericFamily, parseFontFamily } from '../shared/text.js'
@@ -14,6 +15,15 @@ export interface AuditOptions {
   timeout?: number
   /** Most findings to keep per rule. */
   maxPerRule?: number
+  /** Directory to write full-page PNG screenshots into, named from the URL path. */
+  screenshotDir?: string
+}
+
+/** Derive a safe PNG filename from a page URL path. */
+export function screenshotFilename(pageUrl: string): string {
+  const { pathname } = new URL(pageUrl)
+  const slug = pathname.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-')
+  return `${slug || 'index'}.png`
 }
 
 export const DEFAULT_VIEWPORT = { width: 1280, height: 800 }
@@ -162,6 +172,10 @@ export async function auditPage(browser: Browser, url: string, options: AuditOpt
       pageOptions,
     )
     const fontFindings = await checkFonts(page, result)
+    if (options.screenshotDir) {
+      await mkdir(options.screenshotDir, { recursive: true })
+      await page.screenshot({ path: join(options.screenshotDir, screenshotFilename(page.url())), fullPage: true })
+    }
     const allFindings = [...result.findings, ...fontFindings]
     const errors = allFindings.filter((f) => f.severity === 'error').length
     const { kept, truncated } = limit(allFindings, options.maxPerRule ?? 10)

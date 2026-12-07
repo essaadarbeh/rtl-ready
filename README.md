@@ -106,6 +106,7 @@ Centered elements, elements inside `dir="ltr"` islands and anything marked `data
 --wait <ms>          Extra wait after load, for animations or late content
 --timeout <ms>       Page load timeout, default 30000
 --max <n>            Most findings shown per rule, default 10
+--screenshot <dir>   Save a full-page screenshot of each audited page
 --json               Print JSON (for agents and CI)
 --strict             Exit with code 1 on warnings too
 ```

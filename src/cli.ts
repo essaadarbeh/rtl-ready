@@ -21,6 +21,7 @@ Audit options
   --wait <ms>          Extra wait after load, for animations or late content
   --timeout <ms>       Page load timeout, default 30000
   --max <n>            Most findings shown per rule, default 10
+  --screenshot <dir>   Save a full-page screenshot of each audited page
   --json               Print JSON (for agents and CI)
   --strict             Exit with code 1 on warnings too
 
@@ -80,6 +81,7 @@ async function main(argv: string[]): Promise<number> {
         wait: { type: 'string' },
         timeout: { type: 'string' },
         max: { type: 'string' },
+        screenshot: { type: 'string' },
         json: { type: 'boolean', default: false },
         strict: { type: 'boolean', default: false },
       },
@@ -97,6 +99,7 @@ async function main(argv: string[]): Promise<number> {
       wait: parseNumber('wait', values.wait),
       timeout: parseNumber('timeout', values.timeout),
       maxPerRule: parseNumber('max', values.max),
+      screenshotDir: values.screenshot,
     })
     process.stdout.write(values.json ? formatJson(reports) + '\n' : formatText(reports))
     const { errors, warnings } = countBySeverity(reports)
