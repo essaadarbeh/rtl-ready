@@ -9,7 +9,8 @@ Browsers order mixed text with the Unicode Bidirectional Algorithm (UBA). Letter
 | `+962 79 123 4567` | `4567 123 79 962+` | `<bdi>` or `dir="ltr"` |
 | `079 123 4567` | `4567 123 079` | `<bdi>` or `dir="ltr"` |
 | `Next.js!` | `!Next.js` | `<bdi>` |
-| `iPhone 15` | `15 iPhone` | `<bdi>` |
+| `256 GB` / `10:30 AM` | `GB 256` / `AM 10:30` | `<bdi>` |
+| `iPhone 15` / `SAR 120` | fine (the number follows the Latin word) | nothing |
 | `#launch` / `@handle` | `launch#` / `handle@` | `<bdi>` |
 | `info@example.com` in a sentence | usually fine | `<bdi>` if it ends a sentence |
 | `2026` / `1,250` / `10:30` | fine | nothing |

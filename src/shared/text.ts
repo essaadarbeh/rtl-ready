@@ -45,9 +45,9 @@ export function unisolatedReason(text: string): UnisolatedReason | null {
     const last = t[t.length - 1]!
     if (!(opener[last] && t.includes(opener[last]!))) return 'trailing-punctuation'
   }
-  // A number between Latin words resolves to LTR ("iPhone 15 Pro" is fine); only a
-  // number at the start or end of the text, next to a Latin word, swaps sides.
-  if (hasLatin && hasDigit && /[A-Za-z][  ]+[\d.,:]*\d$|^\d[\d.,:]*[  ]+[A-Za-z]/.test(t)) return 'latin-and-digits'
+  // A number after a Latin word takes its direction ("iPhone 15", "SAR 120" are fine). A number
+  // at the start, before a Latin word, starts the run in RTL and moves to the end ("256 GB").
+  if (hasLatin && hasDigit && /^\d[\d.,:]*[  ]+[A-Za-z]/.test(t)) return 'latin-and-digits'
   return null
 }
 
@@ -55,7 +55,7 @@ export const UNISOLATED_MESSAGES: Record<UnisolatedReason, string> = {
   'leading-neutral': 'The leading symbol jumps to the other end in RTL (+962 shows as 962+).',
   'spaced-digits': 'Digit groups separated by spaces are shown in reverse order in RTL (079 123 4567 shows as 4567 123 079).',
   'trailing-punctuation': 'The trailing punctuation jumps to the start of the text in RTL ("Next.js!" shows as "!Next.js").',
-  'latin-and-digits': 'Latin words and numbers swap places in RTL ("iPhone 15" shows as "15 iPhone").',
+  'latin-and-digits': 'A number at the start of Latin text moves to the end in RTL ("256 GB" shows as "GB 256").',
   'phone-in-rtl-text': 'A phone number inside Arabic or Hebrew text can show with its parts reversed.',
 }
 

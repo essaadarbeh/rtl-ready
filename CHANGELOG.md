@@ -2,7 +2,7 @@
 
 ## 0.1.1
 
-- `unisolated-ltr`: no longer flags a number between Latin words ("iPhone 15 Pro"), which displays correctly; only a number at the start or end of Latin text is reported.
+- `unisolated-ltr`: no longer flags a number that follows a Latin word ("iPhone 15", "SAR 120", "iPhone 15 Pro"), which displays correctly; only Latin text that starts with a number ("256 GB", "10:30 AM") is reported. The skill and docs no longer claim "iPhone 15" reorders.
 - Skill: spacing next to `dir="ltr"` and `<bdi>` elements (logical margins on them follow their own direction).
 
 ## 0.1.0

@@ -40,7 +40,7 @@ Full mapping, including the exceptions: [CSS and Tailwind](references/css-and-ta
 
 Numbers, phone numbers, emails, URLs, code, product codes and Latin brand names stay LTR inside RTL text. The Unicode bidi algorithm reorders their edges unless you isolate them.
 
-- Wrap LTR values in `<bdi>` or `<span dir="ltr">`: phone numbers (`+962 79 123 4567` otherwise shows as `962 79 123 4567+`), digit groups separated by spaces, Latin text that ends with punctuation (`Next.js!` → `!Next.js`), and Latin words next to numbers (`iPhone 15` → `15 iPhone`).
+- Wrap LTR values in `<bdi>` or `<span dir="ltr">`: phone numbers (`+962 79 123 4567` otherwise shows as `962 79 123 4567+`), digit groups separated by spaces, Latin text that ends with punctuation (`Next.js!` → `!Next.js`), and Latin text that starts with a number (`256 GB` → `GB 256`). A number after a Latin word (`iPhone 15`) is fine.
 - Use `dir="auto"` on elements that show user-generated text (names, comments, search results) whose language you don't know.
 - Inputs for email, phone and URL get `dir="ltr"`. The label stays RTL.
 - An element with `dir="ltr"` or `<bdi>` follows its own direction, so `ms-3` on it puts the space on its left, away from the Arabic text. Put the spacing on the parent (`gap`) or on the RTL neighbor instead.

@@ -22,8 +22,8 @@ $ npx rtl-ready audit http://localhost:3000/ar
   #phone  "+962 79 123 4567"
     The leading symbol jumps to the other end in RTL (+962 shows as 962+).
     fix: Wrap the value in <bdi> or <span dir="ltr">, or give the element dir="ltr" / unicode-bidi: isolate.
-  #model  "iPhone 15"
-    Latin words and numbers swap places in RTL ("iPhone 15" shows as "15 iPhone").
+  #model  "256 GB"
+    A number at the start of Latin text moves to the end in RTL ("256 GB" shows as "GB 256").
     fix: Wrap the value in <bdi> or <span dir="ltr">, or give the element dir="ltr" / unicode-bidi: isolate.
 
 ✖ arabic-letter-spacing (1)

@@ -36,7 +36,7 @@ describe('audit', () => {
       ].sort(),
     )
     const snippets = report.findings.filter((f) => f.rule === 'unisolated-ltr').map((f) => f.snippet)
-    expect(snippets).toEqual(expect.arrayContaining(['+962 79 123 4567', 'iPhone 15']))
+    expect(snippets).toEqual(expect.arrayContaining(['+962 79 123 4567', '256 GB']))
   })
 
   it('reports a missing dir and lang, and sideways overflow, on an unforced page', async () => {

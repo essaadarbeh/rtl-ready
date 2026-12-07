@@ -8,10 +8,10 @@ describe('unisolatedReason', () => {
     expect(unisolatedReason('@handle')).toBe('leading-neutral')
     expect(unisolatedReason('079 123 4567')).toBe('spaced-digits')
     expect(unisolatedReason('Next.js!')).toBe('trailing-punctuation')
-    expect(unisolatedReason('iPhone 15')).toBe('latin-and-digits')
-    expect(unisolatedReason('SAR 120')).toBe('latin-and-digits')
+    expect(unisolatedReason('256 GB')).toBe('latin-and-digits')
+    expect(unisolatedReason('10:30 AM')).toBe('latin-and-digits')
     expect(unisolatedReason('2026 Brand')).toBe('latin-and-digits')
-    expect(unisolatedReason('Version 1.2.3')).toBe('latin-and-digits')
+    expect(unisolatedReason('120 SAR')).toBe('latin-and-digits')
   })
 
   it('flags phone numbers inside Arabic or Hebrew text', () => {
@@ -20,7 +20,7 @@ describe('unisolatedReason', () => {
   })
 
   it('accepts text that displays correctly', () => {
-    for (const t of ['2026', '1,250.50', '10:30', '(ynet)', '"Hello"', 'Next.js', 'مرحبا بكم', 'السعر 120 دينار', '', 'a', '$120', '50%', 'info@example.com', 'iPhone 15 Pro', 'Windows 11 Home']) {
+    for (const t of ['2026', '1,250.50', '10:30', '(ynet)', '"Hello"', 'Next.js', 'مرحبا بكم', 'السعر 120 دينار', '', 'a', '$120', '50%', 'info@example.com', 'iPhone 15', 'iPhone 15 Pro', 'Windows 11 Home', 'SAR 120', 'Version 1.2.3']) {
       expect(unisolatedReason(t), t).toBeNull()
     }
   })
