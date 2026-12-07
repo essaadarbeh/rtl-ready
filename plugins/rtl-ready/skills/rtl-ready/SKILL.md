@@ -43,6 +43,7 @@ Numbers, phone numbers, emails, URLs, code, product codes and Latin brand names 
 - Wrap LTR values in `<bdi>` or `<span dir="ltr">`: phone numbers (`+962 79 123 4567` otherwise shows as `962 79 123 4567+`), digit groups separated by spaces, Latin text that ends with punctuation (`Next.js!` → `!Next.js`), and Latin words next to numbers (`iPhone 15` → `15 iPhone`).
 - Use `dir="auto"` on elements that show user-generated text (names, comments, search results) whose language you don't know.
 - Inputs for email, phone and URL get `dir="ltr"`. The label stays RTL.
+- An element with `dir="ltr"` or `<bdi>` follows its own direction, so `ms-3` on it puts the space on its left, away from the Arabic text. Put the spacing on the parent (`gap`) or on the RTL neighbor instead.
 - Never reverse strings or digits in JavaScript to "fix" order. Isolation is the fix.
 
 Details and edge cases: [text and bidi](references/text-and-bidi.md).

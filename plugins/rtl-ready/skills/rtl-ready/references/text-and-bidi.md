@@ -33,6 +33,8 @@ Don't use `unicode-bidi: bidi-override` unless you mean to force character order
 
 Keep the `tel:` value without spaces. For WhatsApp links, the visible number gets `dir="ltr"` the same way.
 
+Spacing next to an isolated value: logical margins on the isolated element follow *its* direction. In the example above, `ms-3` on the `<a dir="ltr">` becomes a left margin, so the gap between the Arabic label and the number disappears. Use `gap` on the flex parent, or put `me-3` on the Arabic label.
+
 ## Forms
 
 - `type="email"`, `type="tel"`, `type="url"`, usernames, passwords and code fields get `dir="ltr"`. Keep the label and error text RTL.

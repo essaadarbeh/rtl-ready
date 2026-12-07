@@ -45,7 +45,9 @@ export function unisolatedReason(text: string): UnisolatedReason | null {
     const last = t[t.length - 1]!
     if (!(opener[last] && t.includes(opener[last]!))) return 'trailing-punctuation'
   }
-  if (hasLatin && hasDigit && /[A-Za-z][  ]+\d|\d[  ]+[A-Za-z]/.test(t)) return 'latin-and-digits'
+  // A number between Latin words resolves to LTR ("iPhone 15 Pro" is fine); only a
+  // number at the start or end of the text, next to a Latin word, swaps sides.
+  if (hasLatin && hasDigit && /[A-Za-z][  ]+[\d.,:]*\d$|^\d[\d.,:]*[  ]+[A-Za-z]/.test(t)) return 'latin-and-digits'
   return null
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "rtl-ready",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Make AI coding agents build right-to-left UI correctly: an agent skill with RTL rules for Arabic, Hebrew, Persian and Urdu, plus a browser audit that finds RTL bugs on a live page.",
   "keywords": [
     "rtl",
