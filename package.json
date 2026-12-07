@@ -52,7 +52,7 @@
     "test:unit": "vitest run test/unit",
     "typecheck": "tsc --noEmit",
     "lint:package": "publint --strict",
-    "check": "npm run typecheck && npm test && npm run lint:package",
+    "check": "npm run build && npm run typecheck && vitest run && npm run lint:package",
     "prepublishOnly": "npm run check"
   },
   "dependencies": {
