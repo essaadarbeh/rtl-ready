@@ -9,7 +9,6 @@ export default defineConfig([
     platform: 'node',
     // tsup's declaration step still passes baseUrl, which TypeScript 6 deprecates.
     dts: { entry: { index: 'src/index.ts' }, compilerOptions: { ignoreDeprecations: '6.0' } },
-    clean: true,
   },
   {
     // The script injected into audited pages.

@@ -29,7 +29,7 @@
   "bugs": "https://github.com/essaadarbeh/rtl-ready/issues",
   "type": "module",
   "bin": {
-    "rtl-ready": "./dist/cli.js"
+    "rtl-ready": "dist/cli.js"
   },
   "exports": {
     ".": {
@@ -47,7 +47,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup",
     "test": "npm run build && vitest run",
     "test:unit": "vitest run test/unit",
     "typecheck": "tsc --noEmit",
