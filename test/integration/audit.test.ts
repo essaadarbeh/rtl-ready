@@ -72,6 +72,21 @@ describe('audit', () => {
     expect(report.findings.filter((f) => f.rule === 'physical-direction')).toHaveLength(1)
     expect(report.truncated['physical-direction']).toBeGreaterThan(0)
   })
+
+  it('saves a full-page PNG screenshot when screenshotDir is set', async () => {
+    const { readdir } = await import('node:fs/promises')
+    const dir = await mkdtemp(join(tmpdir(), 'rtl-ready-shots-'))
+    try {
+      await auditPage(browser, fixture('bad.html'), { forceRtl: true, screenshotDir: dir })
+      const files = await readdir(dir)
+      expect(files).toHaveLength(1)
+      expect(files[0]).toMatch(/\.png$/)
+      const bytes = await readFile(join(dir, files[0]!))
+      expect(bytes.subarray(0, 4).toString('binary')).toBe('\x89PNG')
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
 })
 
 describe('init', () => {
