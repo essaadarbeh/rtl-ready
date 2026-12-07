@@ -62,7 +62,7 @@ More: [icons and motion](references/icons-and-motion.md).
 
 These apply to Arabic, Persian and Urdu (connected scripts). Hebrew is not connected, so only the font rules apply to it.
 
-- Never set `letter-spacing` on Arabic text: it pulls the joined letters apart. Remove `tracking-*` for Arabic (`rtl:tracking-normal`, or `:lang(ar)`).
+- Never set `letter-spacing` on Arabic text: browsers handle it differently (Chrome keeps the letters joined, others may pull them apart), so the design is not reliable. Remove `tracking-*` for Arabic (`rtl:tracking-normal`, or `:lang(ar)`).
 - Never use italic for Arabic: there is none, so the browser slants it. Use weight or color for emphasis (`em:lang(ar) { font-style: normal }`).
 - `text-transform: uppercase` does nothing in Arabic or Hebrew. Don't rely on it for hierarchy.
 - Give Arabic more line height: at least 1.6 for body text and 1.3 for headings. Harakat and tall letters clip below about 1.2. Urdu Nastaliq needs about 2.
@@ -88,7 +88,7 @@ npx rtl-ready audit http://localhost:3000/ar --mobile --json
 ```
 
 - To check how an LTR page would look in RTL before translating it, add `--force-rtl`.
-- Errors are real breakage: missing `dir`, unisolated phone numbers, letter-spacing on Arabic, sideways scrolling. Fix all of them.
+- Errors are real breakage: missing `dir`, unisolated phone numbers, sideways scrolling. Fix all of them.
 - Warnings are usually real but need judgment: physical properties, unmirrored icons, LTR inputs, font fallback, tight line height, italic Arabic. If one is intentional (a decorative shape pinned to one side, an icon your code already swaps per locale), mark the element with `data-rtl-ignore` instead of leaving the warning.
 - Also look at the page yourself in both directions, on a phone width. The audit can't judge everything: wrong translations, awkward line breaks, or images that should be mirrored.
 

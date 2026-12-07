@@ -35,7 +35,7 @@ Putting the Latin font first and the Arabic font second makes mixed text work: L
 
 Arabic, Persian and Urdu letters connect to each other. These CSS habits from Latin design break them:
 
-- **letter-spacing**: separates the connected letters, and the joins become gaps. Use `letter-spacing: normal`. In Tailwind, don't put `tracking-*` on Arabic text, or add `rtl:tracking-normal`. If you want a looser feel, use a wider font or more word spacing, not letter spacing.
+- **letter-spacing**: browsers disagree. Chrome keeps joined letters together and only spaces the gaps between words and unjoined letters; other engines may insert space between the connected letters, and the joins become gaps. Use `letter-spacing: normal`. In Tailwind, don't put `tracking-*` on Arabic text, or add `rtl:tracking-normal`. If you want a looser feel, use a wider font or more word spacing, not letter spacing.
 - **italic / oblique**: Arabic has no italic. The browser slants the glyphs, which looks broken. Emphasize with weight, color or a highlight. `em:lang(ar), i:lang(ar) { font-style: normal; }`
 - **uppercase / small caps**: no effect. Headings that rely on `uppercase tracking-widest` for hierarchy need another treatment in Arabic, such as size, weight or color.
 - **Splitting text into characters** for animations breaks the joins. Split by words.

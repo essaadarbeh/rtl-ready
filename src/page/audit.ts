@@ -396,14 +396,15 @@ export async function audit(options: PageAuditOptions): Promise<PageAuditResult>
 
     const spacing = style.letterSpacing
     const fontSize = px(style.fontSize)
-    // Below about 0.025em the effect is invisible; above it, joins visibly break.
+    // Below about 0.025em the effect is invisible. Chrome keeps joined Arabic letters
+    // together anyway; other engines may not, so the result depends on the browser.
     if (spacing !== 'normal' && fontSize > 0 && Math.abs(px(spacing)) / fontSize >= 0.025) {
       findings.push({
         rule: 'arabic-letter-spacing',
-        severity: 'error',
+        severity: 'warning',
         selector: selectorFor(el),
         snippet: snippetFor(el),
-        message: `letter-spacing ${spacing} pulls Arabic letters apart and breaks how they join.`,
+        message: `letter-spacing ${spacing} on Arabic text. Chrome keeps the joined letters together, but other browsers may spread them and break the joins, so the text looks different per browser.`,
         fix: 'Use letter-spacing: normal for Arabic text. Tailwind: rtl:tracking-normal, or drop tracking-* for Arabic.',
       })
     }

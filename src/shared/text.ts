@@ -52,7 +52,7 @@ export function unisolatedReason(text: string): UnisolatedReason | null {
 }
 
 export const UNISOLATED_MESSAGES: Record<UnisolatedReason, string> = {
-  'leading-neutral': 'The leading symbol jumps to the other end in RTL (+962 shows as 962+).',
+  'leading-neutral': 'The leading symbol jumps to the other end in RTL ("+962" shows as "962+", "#tag" as "tag#").',
   'spaced-digits': 'Digit groups separated by spaces are shown in reverse order in RTL (079 123 4567 shows as 4567 123 079).',
   'trailing-punctuation': 'The trailing punctuation jumps to the start of the text in RTL ("Next.js!" shows as "!Next.js").',
   'latin-and-digits': 'A number at the start of Latin text moves to the end in RTL ("256 GB" shows as "GB 256").',

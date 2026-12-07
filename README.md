@@ -6,7 +6,7 @@ Ask an agent for an Arabic version of your site and you get a page that looks ri
 
 - `ml-4`, `left-0` and `text-left` everywhere, so spacing and badges sit on the wrong side
 - phone numbers that show as `962 79 123 4567+`
-- `tracking-wide` on Arabic headings, which pulls the joined letters apart
+- `tracking-wide` on Arabic headings, which can pull the joined letters apart depending on the browser
 - chevrons that point backwards, carousels and GSAP animations that slide the wrong way
 - Inter with no Arabic glyphs, so Arabic falls back to whatever font the device has
 
@@ -18,26 +18,29 @@ rtl-ready fixes this in two parts:
 ```text
 $ npx rtl-ready audit http://localhost:3000/ar
 
-✖ unisolated-ltr (2)
-  #phone  "+962 79 123 4567"
-    The leading symbol jumps to the other end in RTL (+962 shows as 962+).
+✖ unisolated-ltr (3)
+  div.grid > section:nth-of-type(2) > p.promo.text-left:nth-of-type(3) > span.code  "#NAGHAM10"
+    The leading symbol jumps to the other end in RTL ("+962" shows as "962+", "#tag" as "tag#").
     fix: Wrap the value in <bdi> or <span dir="ltr">, or give the element dir="ltr" / unicode-bidi: isolate.
-  #model  "256 GB"
+  div.grid > section:nth-of-type(2) > div.help:nth-of-type(5) > a  "+962 79 123 4567"
+    The leading symbol jumps to the other end in RTL ("+962" shows as "962+", "#tag" as "tag#").
+    fix: Wrap the value in <bdi> or <span dir="ltr">, or give the element dir="ltr" / unicode-bidi: isolate.
+  section:nth-of-type(2) > div.specs:nth-of-type(3) > span.chip:nth-of-type(1) > span  "40 dB" (warning)
     A number at the start of Latin text moves to the end in RTL ("256 GB" shows as "GB 256").
     fix: Wrap the value in <bdi> or <span dir="ltr">, or give the element dir="ltr" / unicode-bidi: isolate.
 
-✖ arabic-letter-spacing (1)
-  body > main.wrap > h1.title  "مرحبا بكم في متجرنا"
-    letter-spacing 3.2px pulls Arabic letters apart and breaks how they join.
-    fix: Use letter-spacing: normal for Arabic text. Tailwind: rtl:tracking-normal, or drop tracking-* for Arabic.
-
-▲ physical-direction (4)
-  body > main.wrap > h1.title  "مرحبا بكم في متجرنا"
-    Stays on the same side when the direction flips: text-align: left.
-    fix: Use logical properties: margin-inline-start/end, padding-inline-start/end, inset-inline-start/end, border-start-*-radius, text-align: start/end, float: inline-start/end.
+▲ physical-direction (3)
+  div.grid > section:nth-of-type(1) > div.visual:nth-of-type(1) > span.badge.left-4  "جديد"
+    Stays on the same side when the direction flips: left/right positioning (computed left 16px, right 522.984px).
+    fix: Tailwind: left-4 → start-4
+  main.wrap > div.grid > section:nth-of-type(2) > p.promo.text-left:nth-of-type(3)  "استخدم الكود #NAGHAM10 للحصول على خصم إضافي عند الدفع"
+    Stays on the same side when the direction flips: padding-left 16px / padding-right 14px; border-left 4px / border-right 0px; text-align: left.
+    fix: Tailwind: text-left → text-start, pl-4 → ps-4, border-l-4 → border-s-4
   …
 
-2 errors, 10 warnings (2 not shown; use --max to see more)
+…
+
+2 errors, 10 warnings
 ```
 
 When the element uses Tailwind, the fix names the exact classes. On a real site it suggested `pl-2 → ps-2, md:ml-[42%] → md:ms-[42%]`.
@@ -78,7 +81,7 @@ It needs Node 20+ and a Chromium browser. It uses your installed Chrome or Edge,
 | `missing-dir` | error | Mostly Arabic or Hebrew text on a page whose direction is LTR |
 | `horizontal-overflow` | error | Elements past the edge that make the page scroll sideways (off-canvas menus are the usual cause) |
 | `unisolated-ltr` | error / warning | Phone numbers, `#tags`, `@handles`, spaced digit groups, and Latin text with trailing punctuation or numbers that the bidi algorithm will reorder |
-| `arabic-letter-spacing` | error | letter-spacing on Arabic-script text, which breaks the joins |
+| `arabic-letter-spacing` | warning | letter-spacing on Arabic-script text, which some browsers apply between joined letters |
 | `physical-direction` | warning | Margins, padding, borders, radius, `left`/`right`, `float` and `text-align` that stay on the same side when the direction flips, with Tailwind replacements |
 | `unmirrored-icon` | warning | Arrows, chevrons and back/next icons that point the same way in both directions |
 | `ltr-input` | warning | Email, phone and URL inputs without `dir="ltr"` |
