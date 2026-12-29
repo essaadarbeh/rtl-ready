@@ -26,6 +26,50 @@ export default async function RootLayout({
 - If the language switch is a client-side navigation between `/en` and `/ar`, the root layout re-renders and `dir` updates, but scroll-driven animations (GSAP ScrollTrigger, Lenis) keep their old measurements. Either rebuild them on locale change or make the switch a full page load (a plain `<a href>`).
 - next-intl and similar libraries give you the locale; the `dir` logic is still yours.
 
+## Angular (CDK)
+
+- Set the initial locale on `<html lang="ar" dir="rtl">` before the first paint (on the server for SSR). Keep these document attributes in sync if the app switches its global locale.
+- Import `BidiModule` from `@angular/cdk/bidi` in the component that owns the direction boundary. Bind `[dir]`, not just `[attr.dir]`, so the CDK `Dir` directive also provides direction to descendants.
+
+```ts
+import { BidiModule, Direction } from '@angular/cdk/bidi'
+import { Component, signal } from '@angular/core'
+import { DirectionAwareComponent } from './direction-aware.component'
+
+@Component({
+  selector: 'app-shell',
+  imports: [BidiModule, DirectionAwareComponent],
+  template: '<section [dir]="direction()"><app-direction-aware /></section>',
+})
+export class ShellComponent {
+  readonly direction = signal<Direction>('rtl')
+}
+```
+
+- In a descendant component declared inside the boundary, inject `Directionality`. Read its initial `value` in `ngOnInit` (the parent's bound direction may not be set during construction) and subscribe to `change` if the locale can switch:
+
+```ts
+import { Direction, Directionality } from '@angular/cdk/bidi'
+import { DestroyRef, inject, signal } from '@angular/core'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
+
+// Inside the descendant component class:
+private readonly bidi = inject(Directionality)
+private readonly destroyRef = inject(DestroyRef)
+readonly direction = signal<Direction>('ltr')
+
+ngOnInit() {
+  this.direction.set(this.bidi.value)
+  this.bidi.change.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(dir => {
+    this.direction.set(dir)
+  })
+}
+```
+
+- Do not assume changing the document's `dir` attribute alone emits a CDK direction change; update the bound directive. Use nested `dir="ltr"` boundaries for LTR islands.
+- CDK overlays are rendered outside the normal DOM subtree. Pass the current direction explicitly in the overlay configuration (for example `overlay.create({ direction: bidi.value })`); update existing overlays via `setDirection` or recreate them if the locale changes.
+- Use logical CSS properties in component styles and mirror only genuinely directional icons. Follow the [CDK bidirectionality guide](https://material.angular.dev/cdk/bidi/overview).
+
 ## Tailwind CSS
 
 - Tailwind 3.3+ and 4 include logical utilities (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`, `rounded-s`, `border-s`) and the `rtl:` / `ltr:` variants, which read the `dir` attribute.
